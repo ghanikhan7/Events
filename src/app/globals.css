@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ivory: #FAF7F2;
+  --color-ivory-warm: #F2EBE0;
+  --color-ivory-border: #E5DAC8;
+  --color-charcoal: #141312;
+  --color-charcoal-soft: #1E1C1A;
+  --color-charcoal-muted: #4A453F;
+  --color-champagne: #C6A769;
+  --color-champagne-light: #DFC896;
+  --color-champagne-dark: #9B7D43;
+  --color-burgundy: #5C2230;
+  --color-burgundy-deep: #411620;
+  --color-burgundy-soft: #7A3243;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-arabic: var(--font-ibm-arabic), var(--font-tajawal), system-ui, sans-serif;
+  --font-arabic-display: var(--font-tajawal), var(--font-ibm-arabic), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Refined Arabic RTL Typography */
+  html[dir="rtl"] body {
+    font-family: var(--font-arabic);
+    line-height: 1.8;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4,
+  html[dir="rtl"] .font-serif {
+    font-family: var(--font-arabic-display);
+    letter-spacing: 0 !important;
+    line-height: 1.35;
+  }
+
+  html[dir="rtl"] * {
+    letter-spacing: 0 !important;
+  }
+
+  ::selection {
+    background-color: rgba(198, 167, 105, 0.3);
+    color: #141312;
+  }
+}
+
+/* Cinematic Ken Burns Hero Animation */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 28s ease-in-out infinite;
+}
+
+/* Subtle champagne shimmer line */
+@keyframes shimmerLine {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.luxury-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(198, 167, 105, 0.55),
+    transparent
+  );
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D5C5A8;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C6A769;
+}
